@@ -1,0 +1,26 @@
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  padding: 16px 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  margin-bottom: 20px;
+}
+
+.dashboard-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #3f51b5;
+}
+
+.user-welcome {
+  font-size: 1rem;
+  color: #333;
+}
+
+.user-welcome .username {
+  font-weight: 600;
+  color: #3f51b5;
+}

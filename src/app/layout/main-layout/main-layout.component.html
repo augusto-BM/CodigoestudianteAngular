@@ -1,0 +1,10 @@
+<div class="dashboard-container">
+  <app-sidebar [usuario]="usuario"></app-sidebar>
+
+  <main class="dashboard-main">
+    <app-header [usuario]="usuario"></app-header>
+
+    <!-- Aquí se cargan los componentes según la ruta -->
+    <router-outlet></router-outlet>
+  </main>
+</div>

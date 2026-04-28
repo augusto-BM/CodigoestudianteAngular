@@ -1,0 +1,75 @@
+<div class="login-page">
+  <div class="login-container">
+    <h2>Iniciar Sesión</h2>
+
+    <form [formGroup]="formLogin" (ngSubmit)="iniciarSesion()" novalidate>
+      <!-- Correo -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Correo electrónico</mat-label>
+        <input
+          matInput
+          type="email"
+          formControlName="correo"
+          placeholder="ejemplo@correo.com"
+        />
+        <mat-error *ngIf="formLogin.get('correo')?.hasError('required')">
+          El correo es obligatorio.
+        </mat-error>
+        <mat-error *ngIf="formLogin.get('correo')?.hasError('email')">
+          Ingrese un correo válido.
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Contraseña -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Contraseña</mat-label>
+        <input
+          matInput
+          [type]="hidePassword ? 'password' : 'text'"
+          formControlName="clave"
+          placeholder="Ingrese su contraseña"
+        />
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          (click)="hidePassword = !hidePassword"
+        >
+          <mat-icon>{{
+            hidePassword ? "visibility_off" : "visibility"
+          }}</mat-icon>
+        </button>
+        <mat-error *ngIf="formLogin.get('clave')?.hasError('required')">
+          La contraseña es obligatoria.
+        </mat-error>
+        <mat-error *ngIf="formLogin.get('clave')?.hasError('minlength')">
+          Mínimo 6 caracteres.
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Botón -->
+      <button
+        mat-raised-button
+        class="full-width login-button"
+        [disabled]="loading"
+      >
+        <mat-progress-spinner
+          *ngIf="loading"
+          mode="indeterminate"
+          diameter="20"
+          color="accent"
+        >
+        </mat-progress-spinner>
+        <span *ngIf="!loading">Iniciar Sesión</span>
+      </button>
+
+      <!-- Registro -->
+      <p class="mt-3">
+        ¿No tienes cuenta?
+        <button type="button" (click)="registrarse()" class="link-button">
+          Regístrate aquí
+        </button>
+      </p>
+    </form>
+  </div>
+</div>

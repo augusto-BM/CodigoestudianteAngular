@@ -1,0 +1,98 @@
+/* Contenedor padre que ocupa toda la pantalla y centra el contenido */
+.login-page {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center; /* horizontal */
+  align-items: center;     /* vertical */
+/*   background: linear-gradient(
+      rgba(0,0,0,0.5),
+      rgba(0,0,0,0.5)
+    ), 
+    url('/assets/fondo-login.jpg') no-repeat center center fixed; */
+  background-size: cover;
+}
+
+/* Card del formulario */
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+mat-progress-spinner {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+h2 {
+  margin-bottom: 24px;
+  font-weight: 500;
+  color: #333;
+}
+
+p.mt-3 {
+  text-align: center;
+  margin-top: 16px;
+  color: #555;
+}
+
+/* Animación de entrada */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Botón personalizado */
+::ng-deep button.login-button {
+  background-color: #3f51b5 !important;
+  color: white !important;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.2s;
+}
+
+::ng-deep button.login-button:hover {
+  background-color: #303f9f !important;
+  transform: translateY(-2px);
+}
+
+::ng-deep button.login-button:disabled {
+  background-color: #9fa8da !important;
+  cursor: not-allowed;
+}
+
+p.mt-3 a {
+  color: #3f51b5;
+  text-decoration: none;
+}
+
+p.mt-3 a:hover {
+  text-decoration: underline;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: #3f51b5;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+
+.link-button:hover {
+  color: #303f9f;
+}

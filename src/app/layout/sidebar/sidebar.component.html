@@ -1,0 +1,42 @@
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <h2>{{ usuario?.nombreRol == 'admin' ? 'Admin' : 'Empleado' }} Panel</h2>
+  </div>
+  <ul class="sidebar-menu">
+    <li class="menu-item">
+      <button mat-button routerLink="/bienvenido">
+        <mat-icon>dashboard</mat-icon> Inicio
+      </button>
+    </li>
+
+    <li class="menu-item">
+      <button mat-button routerLink="/dashboard">
+        <mat-icon>inventory_2</mat-icon> Productos
+      </button>
+    </li>
+
+    <li class="menu-item">
+      <button mat-button routerLink="/usuarios">
+        <mat-icon>people</mat-icon> Usuarios
+      </button>
+    </li>
+
+    <li class="menu-item">
+      <button mat-button routerLink="/reportes">
+        <mat-icon>bar_chart</mat-icon> Reportes
+      </button>
+    </li>
+
+    <li class="menu-item">
+      <button mat-button routerLink="/configuracion">
+        <mat-icon>settings</mat-icon> Configuración
+      </button>
+    </li>
+
+    <li class="menu-item">
+      <button mat-button color="warn" (click)="cerrarSesion()">
+        <mat-icon>logout</mat-icon> Salir
+      </button>
+    </li>
+  </ul>
+</nav>
